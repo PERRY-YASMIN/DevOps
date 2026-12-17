@@ -74,6 +74,10 @@ def init_db():
                     (3, "Sprout Salad", "Healthy sprouts and vegetables", 80)
                 ]
             )
+        db.execute(
+            "UPDATE restaurants SET name = ? WHERE name = ?",
+            ("Karunya Food Court", "Campus Cafe"),
+        )
 
 @app.context_processor
 def inject_cart_count():
